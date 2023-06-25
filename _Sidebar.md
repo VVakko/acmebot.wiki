@@ -12,3 +12,4 @@
       * [[Updating Ubuntu system|Software#updating-ubuntu-system]]
       * [[Updating RPi bootloader|Software#updating-rpi-bootloader]]
       * [[Removing the snap subsystem|Software#removing-the-snap-subsystem]]
+      * [[Enabling hardware watchdog|Software#enabling-hardware-watchdog]]
