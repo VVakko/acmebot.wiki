@@ -25,6 +25,7 @@
 ## OS Setup
 
 ### Setting up the Russian language in the console
+
 ```sh
 # Generating Russian UTF-8 locale
 $ sudo sed -i '/ru_RU.UTF-8/s/^# //g' /etc/locale.gen
@@ -59,6 +60,7 @@ $ localectl status
 
 
 ### Updating **Ubuntu** system
+
 ```sh
 # Updating the **Ubuntu Server**
 $ sudo apt update
@@ -73,6 +75,7 @@ $ sudo systemctl disable apt-daily.timer
 
 
 ### Updating **RPi** bootloader
+
 ```
 $ sudo rpi-eeprom-update -a
 *** INSTALLING EEPROM UPDATES ***
@@ -121,6 +124,7 @@ BOOTLOADER: up to date
 
 
 ### Removing the `snap` subsystem
+
 ```sh
 $ snap list
 Name    Version        Rev    Tracking       Publisher    Notes
@@ -135,4 +139,46 @@ $ sudo snap remove core20
 $ sudo snap remove snapd
 $ sudo apt autoremove --purge snapd -y
 $ sudo rm -rf /var/cache/snapd/
+```
+
+
+### Enabling hardware `watchdog`
+
+```sh
+$ sudo cat /lib/modules/$(uname -r)/modules.builtin | grep wdt
+kernel/drivers/watchdog/bcm2835_wdt.ko
+$ sudo cat /var/log/kern.log* | grep watchdog | tail -n 3
+Feb 17 17:36:53 acmebot kernel: [    0.982121] bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+$ sudo apt install watchdog -y
+$ sudoedit /etc/watchdog.conf
+watchdog-device         = /dev/watchdog
+watchdog-timeout        = 15
+realtime                = yes
+priority                = 1
+max-load-1              = 24
+$ sudo systemctl enable watchdog.service
+$ sudo systemctl restart watchdog.service
+$ sudo systemctl status watchdog.service 
+● watchdog.service - watchdog daemon
+     Loaded: loaded (/lib/systemd/system/watchdog.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2023-06-25 22:52:14 MSK; 20s ago
+    Process: 3687 ExecStartPre=/bin/sh -c [ -z "${watchdog_module}" ] || [ "${watchdog_module}" = "none" ] || /sbin/modprobe $watchdog_module (code=exited, status=0/SUCCESS)
+    Process: 3688 ExecStart=/bin/sh -c [ $run_watchdog != 1 ] || exec /usr/sbin/watchdog $watchdog_options (code=exited, status=0/SUCCESS)
+   Main PID: 3690 (watchdog)
+      Tasks: 1 (limit: 4416)
+     Memory: 484.0K
+        CPU: 22ms
+     CGroup: /system.slice/watchdog.service
+             └─3690 /usr/sbin/watchdog
+
+Jun 25 22:52:14 acmebot watchdog[3690]:  interface: no interface to check
+Jun 25 22:52:14 acmebot watchdog[3690]:  temperature: no sensors to check
+Jun 25 22:52:14 acmebot watchdog[3690]:  no test binary files
+Jun 25 22:52:14 acmebot watchdog[3690]:  no repair binary files
+Jun 25 22:52:14 acmebot watchdog[3690]:  error retry time-out = 60 seconds
+Jun 25 22:52:14 acmebot watchdog[3690]:  repair attempts = 1
+Jun 25 22:52:14 acmebot watchdog[3690]:  alive=/dev/watchdog heartbeat=[none] to=root no_act=no force=no
+Jun 25 22:52:14 acmebot watchdog[3690]: watchdog now set to 15 seconds
+Jun 25 22:52:14 acmebot watchdog[3690]: hardware watchdog identity: Broadcom BCM2835 Watchdog timer
+Jun 25 22:52:14 acmebot systemd[1]: Started watchdog daemon.
 ```
