@@ -56,14 +56,14 @@ $ localectl status
 # Now you can check the layout switching by **Ctrl+Shift** and entering Russian characters in the console
 ```
 
-### Updating a freshly installed **Ubuntu**
+### Updating **Ubuntu**
 ```sh
 # Updating the **Ubuntu Server**
 $ sudo apt update
 $ sudo apt upgrade -y
 ```
 
-### Updating the **Raspberry Pi** bootloader
+### Updating **RPi** bootloader
 ```
 $ sudo rpi-eeprom-update -a
 *** INSTALLING EEPROM UPDATES ***
