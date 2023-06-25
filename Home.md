@@ -6,9 +6,12 @@ This wiki pages describes the components I used to build the rovers, the interfa
 ## Contents
 
 - [[Hardware]]
-  - [[Raspberry Pi|Hardware#raspberry-pi]]
+  - [[Raspberry Pi|Hardware#raspberry-pi-hardware]]
     - [[Assembling|Hardware#assembling]]
     - [[RTC module|Hardware#rtc-module]]
     - [[Power Converter|Hardware##power-converter]]
 
 - [[Software]]
+  - [[Raspberry Pi|Software#raspberry-pi-software]]
+    - [[OS Installation|Software#os-installation]]
+    - [[OS Setup|Software#os-setup]]
