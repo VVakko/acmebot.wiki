@@ -7,6 +7,6 @@ This wiki pages describes the components I used to build the rovers, the interfa
 
 1. [[Hardware]]
 
-1.1. [[Raspberry Pi]]
+1.1. [[Raspberry Pi|Hardware#raspberry-pi]]
 
 2. [[Software]]
