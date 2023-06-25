@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Hardware]]
   * [[Raspberry Pi|Hardware#raspberry-pi-hardware]]
     * [[Assembling|Hardware#assembling]]
