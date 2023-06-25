@@ -13,3 +13,4 @@
       * [[Updating RPi bootloader|Software#updating-rpi-bootloader]]
       * [[Removing the snap subsystem|Software#removing-the-snap-subsystem]]
       * [[Enabling hardware watchdog|Software#enabling-hardware-watchdog]]
+      * [[Setting up a working environment|Software#setting-up-a-working-environment]]
