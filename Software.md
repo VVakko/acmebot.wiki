@@ -23,9 +23,9 @@
 
 ## OS Setup
 
-1. Setting up the Russian language in the console:
+### Setting up the Russian language in the console
 ```sh
-# Generating russian UTF-8 locale
+# Generating Russian UTF-8 locale
 $ sudo sed -i '/ru_RU.UTF-8/s/^# //g' /etc/locale.gen
 $ sudo locale-gen
 $ sudo localectl set-locale LANG="ru_RU.UTF-8" LC_NUMERIC="C" LC_TIME="POSIX" LC_MESSAGES="POSIX"
@@ -54,4 +54,58 @@ $ localectl status
      X11 Options: grp:ctrl_shift_toggle,compose:ralt,grp_led:scroll
 
 # Now you can check the layout switching by **Ctrl+Shift** and entering Russian characters in the console
+```
+
+### Updating a freshly installed **Ubuntu**
+```sh
+# Updating the **Ubuntu Server**
+$ sudo apt update
+$ sudo apt upgrade -y
+```
+
+### Updating the **Raspberry Pi** bootloader
+```
+$ sudo rpi-eeprom-update -a
+*** INSTALLING EEPROM UPDATES ***
+
+BOOTLOADER: update available
+   CURRENT: Thu Sep  3 12:11:43 UTC 2020 (1599135103)
+    LATEST: Tue Jan 25 14:30:41 UTC 2022 (1643121041)
+   RELEASE: default (/lib/firmware/raspberrypi/bootloader/default)
+            Use raspi-config to change the release.
+
+  VL805_FW: Dedicated VL805 EEPROM
+     VL805: up to date
+   CURRENT: 000138a1
+    LATEST: 000138a1
+   CURRENT: Thu Sep  3 12:11:43 UTC 2020 (1599135103)
+    UPDATE: Tue Jan 25 14:30:41 UTC 2022 (1643121041)
+    BOOTFS: /boot/firmware
+
+EEPROM updates pending. Please reboot to apply the update.
+To cancel a pending update run "sudo rpi-eeprom-update -r".
+
+# Turn off the rainbow splash screen and turn on the RTC module
+$ sudoedit /boot/firmware/config.txt
+[pi4]
+# Disable rainbow splash screen
+disable_splash=1
+# Turning on RTC DS3231
+dtoverlay=i2c-rtc,ds3231
+
+# Rebooting **Raspberry Pi**
+$ sudo reboot
+
+# Checking the **Raspberry Pi** bootloader version
+$ sudo rpi-eeprom-update
+BOOTLOADER: up to date
+   CURRENT: Tue Jan 25 14:30:41 UTC 2022 (1643121041)
+    LATEST: Tue Jan 25 14:30:41 UTC 2022 (1643121041)
+   RELEASE: default (/lib/firmware/raspberrypi/bootloader/default)
+            Use raspi-config to change the release.
+
+  VL805_FW: Dedicated VL805 EEPROM
+     VL805: up to date
+   CURRENT: 000138a1
+    LATEST: 000138a1
 ```
