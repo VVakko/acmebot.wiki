@@ -10,7 +10,6 @@ This wiki pages describes the components I used to build the rovers, the interfa
     - [[Assembling|Hardware#assembling]]
     - [[RTC module|Hardware#rtc-module]]
     - [[Power Converter|Hardware##power-converter]]
-
 - [[Software]]
   - [[Raspberry Pi|Software#raspberry-pi-software]]
     - [[OS Installation|Software#os-installation]]
