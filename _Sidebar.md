@@ -8,3 +8,7 @@
   * [[Raspberry Pi|Software#raspberry-pi-software]]
     * [[OS Installation|Software#os-installation]]
     * [[OS Setup|Software#os-setup]]
+      * [[Setting up the Russian language in the console|Software#setting-up-the-russian-language-in-the-console]]
+      * [[Updating Ubuntu system|Software#updating-ubuntu-system]]
+      * [[Updating RPi bootloader|Software#updating-rpi-bootloader]]
+      * [[Removing the snap subsystem|Software#removing-the-snap-subsystem]]
