@@ -25,19 +25,33 @@
 
 1. Setting up the Russian language in the console:
 ```sh
-$ sudo apt install console-data
+# Generating russian UTF-8 locale
+$ sudo sed -i '/ru_RU.UTF-8/s/^# //g' /etc/locale.gen
+$ sudo locale-gen
 $ sudo localectl set-locale LANG="ru_RU.UTF-8" LC_NUMERIC="C" LC_TIME="POSIX" LC_MESSAGES="POSIX"
-$ sudo localectl set-keymap us ru --no-convert
-$ sudo localectl set-keymap ruwin_ct_sh-UTF-8 --no-convert
-$ sudo localectl set-x11-keymap us,ru pc105 grp:ctrl_shift_toggle --no-convert
+
+# Enabling the ability to enter Russian characters in the console
+$ sudo dpkg-reconfigure keyboard-configuration
+    Keyboard model: **Generic 105-key PC**
+    Country of origin for the keyboard: **Russian**
+    Keyboard layout: **Russian**
+    Method for toggling layouts: **Control+Shift**
+    Method for temporary toggling: **No temporary switch**
+    Key to function as AltGr: **The default for the keyboard layout**
+    Compose key: **Right Alt (AltGr)**
+$ sudo setupcon
+
+# Checking the locale settings
 $ localectl status
    System Locale: LANG=ru_RU.UTF-8
                   LC_NUMERIC=C
                   LC_TIME=POSIX
                   LC_MESSAGES=POSIX
-       VC Keymap: us
-VC Toggle Keymap: ru
+       VC Keymap: n/a
       X11 Layout: us,ru
        X11 Model: pc105
-     X11 Variant: grp:ctrl_shift_toggle
+     X11 Variant: ,
+     X11 Options: grp:ctrl_shift_toggle,compose:ralt,grp_led:scroll
+
+# Now you can check the layout switching by **Ctrl+Shift** and entering Russian characters in the console
 ```
