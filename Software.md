@@ -187,7 +187,7 @@ Jun 25 22:52:14 acmebot systemd[1]: Started watchdog daemon.
 ### Setting up a working environment
 
 ```sh
-$ sudo apt install mc pinfo
+$ sudo apt install build-essential mc pinfo
 ```
 
 For comfortable work in the console, not so much is required – the usual aliases, environment variables, locale settings, readline settings (files `~/.inputrc`, `~/.screenrc`), etc. And it is desirable that all these settings are the same, no matter in which console you are working right now, in **Ubuntu**, **macOS** or **Raspberry Pi**. Detailed instructions on setting up `bash` can be found at this [link](https://limesdr.ru/en/2019/02/10/bash-settings/) on my website.
