@@ -56,12 +56,20 @@ $ localectl status
 # Now you can check the layout switching by **Ctrl+Shift** and entering Russian characters in the console
 ```
 
-### Updating **Ubuntu**
+
+### Updating **Ubuntu** system
 ```sh
 # Updating the **Ubuntu Server**
 $ sudo apt update
 $ sudo apt upgrade -y
+
+# Disabling system services that may interfere with us
+$ sudo systemctl disable ubuntu-advantage.service
+$ sudo systemctl disable unattended-upgrades.service
+$ sudo systemctl disable apt-daily-upgrade.timer
+$ sudo systemctl disable apt-daily.timer
 ```
+
 
 ### Updating **RPi** bootloader
 ```
@@ -108,4 +116,22 @@ BOOTLOADER: up to date
      VL805: up to date
    CURRENT: 000138a1
     LATEST: 000138a1
+```
+
+
+### Removing the `snap` subsystem
+```sh
+$ snap list
+Name    Version        Rev    Tracking       Publisher    Notes
+core20  20230613       1953   latest/stable  canonical**  base
+lxd     5.0.2-838e1b2  24326  5.0/stable/…   canonical**  -
+snapd   2.59.5         19459  latest/stable  canonical**  snapd
+$ sudo systemctl disable snapd.service
+$ sudo systemctl disable snapd.socket
+$ sudo systemctl disable snapd.seeded.service
+$ sudo snap remove lxd
+$ sudo snap remove core20
+$ sudo snap remove snapd
+$ sudo apt autoremove --purge snapd -y
+$ sudo rm -rf /var/cache/snapd/
 ```
