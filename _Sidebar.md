@@ -12,5 +12,6 @@
       * [[Updating Ubuntu system|Software#updating-ubuntu-system]]
       * [[Updating RPi bootloader|Software#updating-rpi-bootloader]]
       * [[Removing the snap subsystem|Software#removing-the-snap-subsystem]]
+      * [[Disabling DNSSec in systemd-resolved|Software#disabling-dnssec-in-systemd-resolved]]
       * [[Enabling hardware watchdog|Software#enabling-hardware-watchdog]]
       * [[Setting up a working environment|Software#setting-up-a-working-environment]]
