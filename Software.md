@@ -142,6 +142,16 @@ $ sudo rm -rf /var/cache/snapd/
 ```
 
 
+### Disabling DNSSec in `systemd-resolved`
+
+```sh
+# Disabling DNSSec for preventing warnings in syslog:
+# systemd-resolved: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server ...
+$ sudo sed -i '/DNSSEC=no/s/^#//g' /etc/systemd/resolved.conf
+$ sudo systemctl restart systemd-resolved.service
+```
+
+
 ### Enabling hardware `watchdog`
 
 ```sh
