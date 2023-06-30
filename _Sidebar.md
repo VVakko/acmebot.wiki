@@ -10,6 +10,7 @@
     * [[OS Setup|Software#os-setup]]
       * [[Setting up the Russian language in the console|Software#setting-up-the-russian-language-in-the-console]]
       * [[Updating Ubuntu system|Software#updating-ubuntu-system]]
+      * [[Disable serial console on /dev/serial0 (ttyS0)|Software#disable-serial-console-on-devserial0-ttys0]]
       * [[Updating RPi bootloader|Software#updating-rpi-bootloader]]
       * [[Removing the snap subsystem|Software#removing-the-snap-subsystem]]
       * [[Disabling DNSSec in systemd-resolved|Software#disabling-dnssec-in-systemd-resolved]]
