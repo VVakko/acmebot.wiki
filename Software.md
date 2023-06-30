@@ -74,6 +74,13 @@ $ sudo systemctl disable apt-daily.timer
 ```
 
 
+### Disable serial console on `/dev/serial0` (`ttyS0`)
+
+```sh
+$ sudo sed -i 's/console=serial0,[0-9]\+ //' /boot/firmware/cmdline.txt
+```
+
+
 ### Updating **RPi** bootloader
 
 ```
