@@ -67,10 +67,11 @@ $ sudo apt update
 $ sudo apt upgrade -y
 
 # Disabling system services that may interfere with us
+$ sudo systemctl disable apt-daily.timer
+$ sudo systemctl disable apt-daily-upgrade.timer
+$ sudo systemctl disable ua-timer.timer
 $ sudo systemctl disable ubuntu-advantage.service
 $ sudo systemctl disable unattended-upgrades.service
-$ sudo systemctl disable apt-daily-upgrade.timer
-$ sudo systemctl disable apt-daily.timer
 ```
 
 
